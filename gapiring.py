@@ -20,6 +20,6 @@ class Gapiring(_real.Gapiring):
         out = super().save(path, _gaplar[i] if i < len(_gaplar) else text, *args, **kwargs)
         if i == 4:
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow", "imageio-ffmpeg"], check=True)
-            subprocess.run([sys.executable, "video.py"], cwd=_here, check=True)
+            subprocess.run([sys.executable, "kurs.py"], cwd=_here, check=True)
             subprocess.run(["git", "add", "video.mp4"], cwd=_here, check=True)
         return out
