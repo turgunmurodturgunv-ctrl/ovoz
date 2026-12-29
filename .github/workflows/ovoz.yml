@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - run: pip install gapiring
+      - run: pip install gapiring "tokenizers<0.21"
 
       - name: Ovoz yaratish
         run: |
