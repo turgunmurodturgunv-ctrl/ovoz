@@ -1,4 +1,4 @@
-# ovoz.yml shu faylni kutubxona o'rniga chaqiradi: hafta.py dagi 7 ta video ovozlanadi va yasaladi.
+# ovoz.yml shu faylni kutubxona o'rniga chaqiradi. Hozir faqat sayt videosi qayta yasaladi.
 import importlib, os, subprocess, sys
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +18,8 @@ class Gapiring(_real.Gapiring):
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow", "imageio-ffmpeg"], check=True)
             sys.path.insert(0, _here)
             import hafta
+            hafta.V = [d for d in hafta.V if d[0] == "sayt"]
+            hafta.CODE = hafta.CODE.replace("'Telegram yechim'", "'Sayt namunasi'")
             base = super().save
             hafta.run(lambda p, g: base(p, g, voice="m1", role="assistant", manner="warm"))
             subprocess.run(["git", "add", "videolar"], cwd=_here, check=True)
