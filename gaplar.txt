@@ -1,5 +1,5 @@
-Biznesingiz bormi? Mijozlar javob kutyapti.
-Bot javob beradi, kechayu kunduz.
-Telegram bot narxni aytadi va buyurtmani o'zi qabul qiladi.
-Veb-sayt, AI agent va avtomatlashtirish ham bor.
-Direktga bot deb yozing!
+Biznesingiz bormi? Mijoz javob kutib qolmasin.
+Bot kechayu kunduz javob beradi.
+Telegram bot savolga javob beradi va buyurtma oladi.
+Sayt, AI agent va avtomatlashtirish ham qilamiz.
+Hoziroq direktga bot deb yozing!
