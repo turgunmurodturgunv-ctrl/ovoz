@@ -1,5 +1,5 @@
-Biznesingiz bormi? Mijoz javob kutib qolmasin.
-Bot kechayu kunduz javob beradi.
-Telegram bot savolga javob beradi va buyurtma oladi.
-Sayt, AI agent va avtomatlashtirish ham qilamiz.
-Hoziroq direktga bot deb yozing!
+Arizalar daftarda qolib ketyaptimi?
+Bitta unutilgan qo'ng'iroq, bitta yo'qotilgan o'quvchi.
+Botda o'quvchi kursni tanlaydi va raqamini qoldiradi.
+Administrator hamma arizani bir joyda ko'radi.
+Direktga kurs deb yozing!
