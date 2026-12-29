@@ -1,0 +1,45 @@
+name: ovoz
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
+
+jobs:
+  ovoz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install gapiring
+
+      - name: Ovoz yaratish
+        run: |
+          cat > o.py <<'EOF'
+          from gapiring import Gapiring
+          t = Gapiring()
+          gaplar = [
+              "Biznesingiz bormi? Mijozlar javob kutyapti.",
+              "Bot javob beradi, kechayu kunduz.",
+              "Telegram bot narxni aytadi va buyurtmani o'zi qabul qiladi.",
+              "Veb-sayt, AI agent va avtomatlashtirish ham bor.",
+              "Direktga bot deb yozing!",
+          ]
+          for i, g in enumerate(gaplar, 1):
+              t.save(f"ovoz{i}.wav", g, voice="m1", role="assistant", manner="warm")
+              print(f"ovoz{i}.wav tayyor")
+          EOF
+          python o.py
+
+      - name: Fayllarni saqlash
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add ovoz*.wav
+          git commit -m "ovoz" || exit 0
+          git push
