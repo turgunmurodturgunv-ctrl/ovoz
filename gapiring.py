@@ -20,7 +20,7 @@ class Gapiring(_real.Gapiring):
             cmds = (
                 [sys.executable, "-m", "venv", "/tmp/tts"],
                 [py, "-m", "pip", "install", "-q", "torch", "--index-url", "https://download.pytorch.org/whl/cpu"],
-                [py, "-m", "pip", "install", "-q", "pocket-tts", "pillow", "imageio-ffmpeg", "scipy"],
+                [py, "-m", "pip", "install", "-q", "pocket-tts", "tokenizers<0.22", "pillow", "imageio-ffmpeg", "scipy"],
                 [py, "story.py"],
             )
             with open(os.path.join(_here, "build.log"), "w") as log:
