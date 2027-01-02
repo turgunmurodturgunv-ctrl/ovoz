@@ -7,34 +7,5 @@ EXIT 0
 [notice] To update, run: python -m pip install --upgrade pip
 
 EXIT 0
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Traceback (most recent call last):
-  File "/home/runner/work/ovoz/ovoz/story.py", line 86, in <module>
-    run()
-  File "/home/runner/work/ovoz/ovoz/story.py", line 70, in run
-    model = TTSModel.load_model(); voice = model.get_state_for_audio_prompt('marius'); sr = model.sample_rate
-            ^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tts/lib/python3.12/site-packages/pocket_tts/models/tts_model.py", line 388, in load_model
-    tts_model = cls._from_pydantic_config_with_weights(
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tts/lib/python3.12/site-packages/pocket_tts/models/tts_model.py", line 218, in _from_pydantic_config_with_weights
-    tts_model = cls._from_pydantic_config(
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tts/lib/python3.12/site-packages/pocket_tts/models/tts_model.py", line 142, in _from_pydantic_config
-    flow_lm = FlowLMModel.from_pydantic_config(
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tts/lib/python3.12/site-packages/pocket_tts/models/flow_lm.py", line 252, in from_pydantic_config
-    conditioner = LUTConditioner(
-                  ^^^^^^^^^^^^^^^
-  File "/tmp/tts/lib/python3.12/site-packages/pocket_tts/modules/text_conditioner.py", line 138, in __init__
-    self.tokenizer = build_tokenizer(n_bins, tokenizer_path, tokenizer)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tts/lib/python3.12/site-packages/pocket_tts/modules/text_conditioner.py", line 95, in build_tokenizer
-    return JsonTokenizer(nbins, tokenizer_path)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tts/lib/python3.12/site-packages/pocket_tts/modules/text_conditioner.py", line 61, in __init__
-    vocab_size = self.tokenizer.get_vocab_size()
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
 
-EXIT 1
+EXIT 0
