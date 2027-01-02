@@ -1,4 +1,4 @@
-# ovoz.yml shu faylni kutubxona o'rniga chaqiradi. Hozir: story.py dagi 7 ta inglizcha videoni yasaydi.
+# ovoz.yml shu faylni kutubxona o'rniga chaqiradi. Hozir: story.py dagi 7 ta videoni yasaydi, xatoni build.log ga yozadi.
 import importlib, os, subprocess, sys
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +15,14 @@ class Gapiring(_real.Gapiring):
     def save(self, path, text, *args, **kwargs):
         out = super().save(path, text, *args, **kwargs)
         if str(path).endswith("ovoz5.wav"):
-            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow", "imageio-ffmpeg", "scipy", "pocket-tts"], check=True)
-            subprocess.run([sys.executable, "story.py"], cwd=_here, check=True)
-            subprocess.run(["git", "add", "videolar_en"], cwd=_here, check=True)
+            with open(os.path.join(_here, "build.log"), "w") as log:
+                for cmd in ([sys.executable, "-m", "pip", "install", "pillow", "imageio-ffmpeg", "scipy", "pocket-tts"], [sys.executable, "story.py"]):
+                    try:
+                        code = subprocess.run(cmd, cwd=_here, stdout=log, stderr=subprocess.STDOUT, timeout=720).returncode
+                    except subprocess.TimeoutExpired:
+                        code = "timeout"
+                    log.write(f"\nEXIT {code}\n"); log.flush()
+            subprocess.run(["git", "add", "build.log"], cwd=_here)
+            if os.path.isdir(os.path.join(_here, "videolar_en")):
+                subprocess.run(["git", "add", "videolar_en"], cwd=_here)
         return out
