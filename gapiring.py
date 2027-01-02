@@ -1,4 +1,4 @@
-# ovoz.yml shu faylni kutubxona o'rniga chaqiradi. Hozir: story.py dagi 7 ta videoni yasaydi, xatoni build.log ga yozadi.
+# ovoz.yml shu faylni kutubxona o'rniga chaqiradi. Hozir: story.py ni alohida muhitda ishga tushiradi.
 import importlib, os, subprocess, sys
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -15,13 +15,20 @@ class Gapiring(_real.Gapiring):
     def save(self, path, text, *args, **kwargs):
         out = super().save(path, text, *args, **kwargs)
         if str(path).endswith("ovoz5.wav"):
+            py = "/tmp/tts/bin/python"
+            env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+            cmds = (
+                [sys.executable, "-m", "venv", "/tmp/tts"],
+                [py, "-m", "pip", "install", "-q", "torch", "--index-url", "https://download.pytorch.org/whl/cpu"],
+                [py, "-m", "pip", "install", "-q", "pocket-tts", "pillow", "imageio-ffmpeg", "scipy"],
+                [py, "story.py"],
+            )
             with open(os.path.join(_here, "build.log"), "w") as log:
-                for cmd in ([sys.executable, "-m", "pip", "install", "pillow", "imageio-ffmpeg", "scipy", "pocket-tts"], [sys.executable, "story.py"]):
-                    try:
-                        code = subprocess.run(cmd, cwd=_here, stdout=log, stderr=subprocess.STDOUT, timeout=720).returncode
-                    except subprocess.TimeoutExpired:
-                        code = "timeout"
+                for cmd in cmds:
+                    code = subprocess.run(cmd, cwd=_here, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=720).returncode
                     log.write(f"\nEXIT {code}\n"); log.flush()
+                    if code:
+                        break
             subprocess.run(["git", "add", "build.log"], cwd=_here)
             if os.path.isdir(os.path.join(_here, "videolar_en")):
                 subprocess.run(["git", "add", "videolar_en"], cwd=_here)
